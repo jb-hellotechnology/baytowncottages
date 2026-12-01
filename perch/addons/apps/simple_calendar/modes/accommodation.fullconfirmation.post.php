@@ -119,8 +119,8 @@
 		
 		$memberAddress = $memberDetails['address_1'].', '.$memberDetails['address_2'].', '.$memberDetails['address_3'].', '.$memberDetails['post_code'];
 		
-		$placeHolders = array("{{unitName}}","{{today}}","{{bookingID}}","{{memberName}}","{{memberAddress}}","{{memberTelephone}}","{{memberEmail}}","{{bookingAdults}}","{{bookingChildren}}","{{bookingPets}}","{{bookingArrival}}","{{bookingDeparture}}","{{bookingNights}}","{{bookingDeposit}}","{{bookingPaid}}","{{bookingBalance}}","{{balanceDue}}","{{propertyDetails}}","{{keySafe}}");
-		$emailContent = array($unitData['name'],date('d/m/Y'),"#".$booking['bookingID'],$memberDetails['first_name']." ".$memberDetails['last_name'],$memberAddress,$memberDetails['mobile'],$customerData['memberEmail'],$result['adults'],$result['children'],$result['pets'],$arrivalFull,$departureFull,$nights,$booking['paid'],'Card',$balance,$balanceDue,$unitData['carParking'],$unitData['keyCode']);
+		$placeHolders = array("{{unitName}}","{{today}}","{{bookingID}}","{{memberName}}","{{memberAddress}}","{{memberTelephone}}","{{memberEmail}}","{{bookingAdults}}","{{bookingChildren}}","{{bookingPets}}","{{bookingArrival}}","{{bookingDeparture}}","{{bookingNights}}","{{bookingCost}}","{{bookingDeposit}}","{{paymentMethod}}","{{bookingBalance}}","{{balanceDue}}","{{propertyDetails}}","{{keySafe}}");
+		$emailContent = array($unitData['name'],date('d/m/Y'),"#".$booking['bookingID'],$memberDetails['first_name']." ".$memberDetails['last_name'],$memberAddress,$memberDetails['mobile'],$customerData['memberEmail'],$result['adults'],$result['children'],$result['pets'],$arrivalFull,$departureFull,$nights,$booking['cost'],$booking['paid'],'Card',$balance,$balanceDue,$unitData['carParking'],$unitData['keyCode']);
 
 		$subject = str_replace(
 		  $placeHolders,
