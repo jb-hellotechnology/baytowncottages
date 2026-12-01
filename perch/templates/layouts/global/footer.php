@@ -159,13 +159,13 @@
 
 				function fetchPrice(){
 					$('#bm-loading').prop('hidden', false);
-					$('#bm-price').empty();
+					$('#bm-price-result').empty();
 					$('#bm-error').prop('hidden', true);
 					$.post('/booking/get-price-top?r=' + Math.random(), {
 						unit: state.unit, arrival: state.date, nights: state.nights
 					}).done(function(data){
 						$('#bm-loading').prop('hidden', true);
-						$('#bm-price').html(data);
+						$('#bm-price-result').html(data);
 					}).fail(function(){
 						$('#bm-loading').prop('hidden', true);
 						$('#bm-error').prop('hidden', false);
@@ -246,7 +246,7 @@
 			</div>
 			<div class="bm-price-wrap">
 				<p class="bm-loading" id="bm-loading" hidden>Calculating price&hellip;</p>
-				<div class="bm-price-result" id="bm-price"></div>
+				<div class="bm-price-result" id="bm-price-result"></div>
 				<p class="bm-error" id="bm-error" hidden>Sorry, we couldn&rsquo;t fetch a price online &mdash; please call us on 07703&nbsp;457229.</p>
 			</div>
 			<div class="bm-actions">
