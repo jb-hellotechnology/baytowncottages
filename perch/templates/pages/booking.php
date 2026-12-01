@@ -89,15 +89,15 @@
                 $thisDay = date("D", mktime(0, 0, 0, $aD[1], $aD[2]+$add, $aD[0]));
                 
                 if($unitPricing['changeOver']=='Sat - Sat' AND $thisDay=='Sat'){
-                  echo "<option value=\"$i\">$i Nights (Depart on $depDate)</option>"; 
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>"; 
                 }elseif($unitPricing['changeOver']=='Fri - Fri' AND $thisDay=='Fri'){
-                  echo "<option value=\"$i\">$i Nights (Depart on $depDate)</option>"; 
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>"; 
                 }elseif($unitPricing['changeOver']=='Fri/Mon' AND ($thisDay=='Fri' OR $thisDay=='Mon')){
-                  echo "<option value=\"$i\">$i Nights (Depart on $depDate)</option>"; 
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>"; 
                 }elseif($unitPricing['changeOver']=='Sat/Tue' AND ($thisDay=='Sat' OR $thisDay=='Tue')){
-                  echo "<option value=\"$i\">$i Nights (Depart on $depDate)</option>"; 
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>"; 
                 }elseif($unitPricing['changeOver']=='Any Day' AND ($thisDay==$depDay)){
-                  echo "<option value=\"$i\">$i Nights (Depart on $depDate)</option>"; 
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>"; 
                 }else{
                   //echo "<option disabled value=\"$i\">$i Nights</option>"; 
                 }
