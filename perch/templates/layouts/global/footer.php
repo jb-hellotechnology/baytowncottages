@@ -179,7 +179,6 @@
 					// Keep the hidden /booking form in sync (names match what booking.php reads)
 					$('#bm-f-date').val(state.date);
 					$('#bm-f-unit').val(state.unit);
-					$('#bm-f-nights').val(state.nights);
 					fetchPrice();
 				}
 
@@ -239,7 +238,7 @@
 			</div>
 			<div class="bm-nights-row">
 				<label for="bm-nights">Number of nights</label>
-				<select class="bm-nights-select" id="bm-nights"></select>
+				<select class="bm-nights-select" id="bm-nights" name="nights" form="bm-form"></select>
 			</div>
 			<div class="bm-price-wrap">
 				<p class="bm-loading" id="bm-loading" hidden>Calculating price&hellip;</p>
@@ -249,7 +248,6 @@
 			<form class="bm-form" id="bm-form" method="post" action="/booking" hidden>
 				<input type="hidden" name="arrivalDate" id="bm-f-date" value="">
 				<input type="hidden" name="unit" id="bm-f-unit" value="">
-				<input type="hidden" name="nights" id="bm-f-nights" value="">
 			</form>
 			<div class="bm-actions">
 				<button type="button" class="bm-btn bm-btn--ghost" id="bm-cancel">Cancel</button>

@@ -107,7 +107,7 @@
                 if($date=='12-24' OR $date=='12-25' OR $date=='12-26' OR $date=='12-31' OR $date=='01-01'){
                  //echo "<option disabled value=\"$i\">$i Nights</option>"; 
                 }else{
-                  echo "<option value=\"$i\""; if($_GET['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>";  
+                  echo "<option value=\"$i\""; if($_POST['nights']==$i){echo " SELECTED";} echo ">$i Nights (Depart on $depDate)</option>";  
                 }
                 
               }
