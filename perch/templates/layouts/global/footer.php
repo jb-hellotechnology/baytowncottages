@@ -140,10 +140,120 @@
 			$('ul.accordion li h3').click(function(){
 				$(this).next('div div').toggleClass('active');
 			});
+
+			/* ---- Booking modal: arrival date -> nights -> live price -> /booking ---- */
+			(function(){
+				var $modal = $('#bm-modal');
+				if(!$modal.length) return;
+				var state = { date:'', unit:'', min:1, max:1, nights:1 };
+
+				function pad(n){ return (n < 10 ? '0' : '') + n; }
+				function toDate(iso){ var p = String(iso).split('-'); return new Date(p[0], p[1]-1, p[2]); }
+				function fmt(iso){
+					return toDate(iso).toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+				}
+				function addNights(iso, n){
+					var d = toDate(iso); d.setDate(d.getDate() + n);
+					return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+				}
+
+				function fetchPrice(){
+					$('#bm-loading').prop('hidden', false);
+					$('#bm-price').empty();
+					$('#bm-error').prop('hidden', true);
+					$.post('/booking/get-price-top?r=' + Math.random(), {
+						unit: state.unit, arrival: state.date, nights: state.nights
+					}).done(function(data){
+						$('#bm-loading').prop('hidden', true);
+						$('#bm-price').html(data);
+					}).fail(function(){
+						$('#bm-loading').prop('hidden', true);
+						$('#bm-error').prop('hidden', false);
+					});
+				}
+
+				function render(){
+					$('#bm-arrival').text(fmt(state.date));
+					$('#bm-departure').text(fmt(addNights(state.date, state.nights)));
+					$('#bm-nights-value').text(state.nights);
+					$('#bm-nights-down').prop('disabled', state.nights <= state.min);
+					$('#bm-nights-up').prop('disabled', state.nights >= state.max);
+					fetchPrice();
+				}
+
+				function openModal(btn){
+					var $td = $(btn).closest('td');
+					state.date = String($(btn).data('date'));
+					state.unit = String($(btn).data('unit'));
+					state.min  = parseInt($td.attr('data-min'), 10) || 1;
+					state.max  = parseInt($td.attr('data-max'), 10) || state.min;
+					if(state.max < state.min){ state.max = state.min; }
+					state.nights = state.min; // default to the minimum stay
+					render();
+					$modal.prop('hidden', false);
+					$('body').addClass('bm-open');
+				}
+				function closeModal(){
+					$modal.prop('hidden', true);
+					$('body').removeClass('bm-open');
+				}
+
+				// Calendars are injected via AJAX, so delegate the arrival click.
+				$(document).on('click', '.cal-arrival-btn', function(e){ e.preventDefault(); openModal(this); });
+				$('#bm-nights-down').on('click', function(){ if(state.nights > state.min){ state.nights--; render(); } });
+				$('#bm-nights-up').on('click',   function(){ if(state.nights < state.max){ state.nights++; render(); } });
+				$('#bm-close, #bm-cancel').on('click', closeModal);
+				$modal.on('click', function(e){ if(e.target === this){ closeModal(); } });
+				$(document).on('keyup', function(e){ if(e.key === 'Escape' && !$modal.prop('hidden')){ closeModal(); } });
+
+				$('#bm-book').on('click', function(){
+					var $f = $('<form method="post" action="/booking" style="display:none"></form>');
+					$('<input type="hidden" name="arrivalDate">').val(state.date).appendTo($f);
+					$('<input type="hidden" name="unit">').val(state.unit).appendTo($f);
+					$('<input type="hidden" name="nights">').val(state.nights).appendTo($f);
+					$f.appendTo('body').trigger('submit');
+				});
+			})();
 		});
 		Fancybox.bind("[data-fancybox]", {
 		  // Your custom options
 		});
 	</script>
+
+	<!-- Booking modal: opened from a calendar arrival date (.cal-arrival-btn) -->
+	<div class="bm-overlay" id="bm-modal" hidden>
+		<div class="bm-panel" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+			<button class="bm-close" type="button" id="bm-close" aria-label="Close">&times;</button>
+			<h2 id="bm-title">Book Your Stay</h2>
+			<div class="bm-dates">
+				<div>
+					<span class="bm-label">Arrival</span>
+					<strong id="bm-arrival">&mdash;</strong>
+				</div>
+				<div class="bm-arrow" aria-hidden="true">&rarr;</div>
+				<div>
+					<span class="bm-label">Departure</span>
+					<strong id="bm-departure">&mdash;</strong>
+				</div>
+			</div>
+			<div class="bm-nights-row">
+				<label>Number of nights</label>
+				<div class="bm-nights-control">
+					<button type="button" id="bm-nights-down" aria-label="Fewer nights">&minus;</button>
+					<span id="bm-nights-value">0</span>
+					<button type="button" id="bm-nights-up" aria-label="More nights">+</button>
+				</div>
+			</div>
+			<div class="bm-price-wrap">
+				<p class="bm-loading" id="bm-loading" hidden>Calculating price&hellip;</p>
+				<div class="bm-price-result" id="bm-price"></div>
+				<p class="bm-error" id="bm-error" hidden>Sorry, we couldn&rsquo;t fetch a price online &mdash; please call us on 07703&nbsp;457229.</p>
+			</div>
+			<div class="bm-actions">
+				<button type="button" class="bm-btn bm-btn--ghost" id="bm-cancel">Cancel</button>
+				<button type="button" class="bm-btn bm-btn--primary" id="bm-book">Book Now</button>
+			</div>
+		</div>
+	</div>
 </body>
 </html>

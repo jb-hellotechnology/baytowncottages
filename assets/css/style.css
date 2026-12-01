@@ -2396,6 +2396,8 @@ span.paid{
 
 .bm-overlay[hidden] { display: none; }
 
+body.bm-open { overflow: hidden; }
+
 /* --- Panel ----------------------------------------------- */
 .bm-panel {
 	background: var(--color-grey);
