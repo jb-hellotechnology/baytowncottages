@@ -178,6 +178,10 @@
 					$('#bm-nights-value').text(state.nights);
 					$('#bm-nights-down').prop('disabled', state.nights <= state.min);
 					$('#bm-nights-up').prop('disabled', state.nights >= state.max);
+					// Keep the hidden /booking form in sync (names match what booking.php reads)
+					$('#bm-f-date').val(state.date);
+					$('#bm-f-unit').val(state.unit);
+					$('#bm-f-nights').val(state.nights);
 					fetchPrice();
 				}
 
@@ -205,14 +209,8 @@
 				$('#bm-close, #bm-cancel').on('click', closeModal);
 				$modal.on('click', function(e){ if(e.target === this){ closeModal(); } });
 				$(document).on('keyup', function(e){ if(e.key === 'Escape' && !$modal.prop('hidden')){ closeModal(); } });
-
-				$('#bm-book').on('click', function(){
-					var $f = $('<form method="post" action="/booking" style="display:none"></form>');
-					$('<input type="hidden" name="arrivalDate">').val(state.date).appendTo($f);
-					$('<input type="hidden" name="unit">').val(state.unit).appendTo($f);
-					$('<input type="hidden" name="nights">').val(state.nights).appendTo($f);
-					$f.appendTo('body').trigger('submit');
-				});
+				// "Book Now" is a submit button for #bm-form (below), which POSTs
+				// arrivalDate + unit + nights to /booking — no extra JS needed.
 			})();
 		});
 		Fancybox.bind("[data-fancybox]", {
@@ -249,9 +247,14 @@
 				<div class="bm-price-result" id="bm-price-result"></div>
 				<p class="bm-error" id="bm-error" hidden>Sorry, we couldn&rsquo;t fetch a price online &mdash; please call us on 07703&nbsp;457229.</p>
 			</div>
+			<form class="bm-form" id="bm-form" method="post" action="/booking" hidden>
+				<input type="hidden" name="arrivalDate" id="bm-f-date" value="">
+				<input type="hidden" name="unit" id="bm-f-unit" value="">
+				<input type="hidden" name="nights" id="bm-f-nights" value="">
+			</form>
 			<div class="bm-actions">
 				<button type="button" class="bm-btn bm-btn--ghost" id="bm-cancel">Cancel</button>
-				<button type="button" class="bm-btn bm-btn--primary" id="bm-book">Book Now</button>
+				<button type="submit" form="bm-form" class="bm-btn bm-btn--primary" id="bm-book">Book Now</button>
 			</div>
 		</div>
 	</div>

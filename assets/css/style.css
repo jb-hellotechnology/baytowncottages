@@ -2501,6 +2501,7 @@ body.bm-open { overflow: hidden; }
 	color: var(--color-dark-grey)
 	transition: background 0.15s;
 	line-height: 1;
+	margin:0;
 }
 
 .bm-nights-control button:hover  { background: var(--color-grey); }
