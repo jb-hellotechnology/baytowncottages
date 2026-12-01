@@ -2454,7 +2454,7 @@ body.bm-open { overflow: hidden; }
 }
 
 .bm-dates > div { flex: 1; }
-.bm-arrow { flex: 0; font-size: 1.2rem; color: #7a9aaa; }
+.bm-dates > .bm-arrow { flex: 0 0 auto; font-size: 1.2rem; color: #7a9aaa; }
 
 .bm-label {
 	display: block;
