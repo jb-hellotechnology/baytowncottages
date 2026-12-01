@@ -175,9 +175,7 @@
 				function render(){
 					$('#bm-arrival').text(fmt(state.date));
 					$('#bm-departure').text(fmt(addNights(state.date, state.nights)));
-					$('#bm-nights-value').text(state.nights);
-					$('#bm-nights-down').prop('disabled', state.nights <= state.min);
-					$('#bm-nights-up').prop('disabled', state.nights >= state.max);
+					$('#bm-nights').val(state.nights);
 					// Keep the hidden /booking form in sync (names match what booking.php reads)
 					$('#bm-f-date').val(state.date);
 					$('#bm-f-unit').val(state.unit);
@@ -193,6 +191,12 @@
 					state.max  = parseInt($td.attr('data-max'), 10) || state.min;
 					if(state.max < state.min){ state.max = state.min; }
 					state.nights = state.min; // default to the minimum stay
+					// Build the nights options (min..max)
+					var opts = '';
+					for(var n = state.min; n <= state.max; n++){
+						opts += '<option value="' + n + '">' + n + ' night' + (n > 1 ? 's' : '') + '</option>';
+					}
+					$('#bm-nights').html(opts);
 					render();
 					$modal.prop('hidden', false);
 					$('body').addClass('bm-open');
@@ -204,8 +208,7 @@
 
 				// Calendars are injected via AJAX, so delegate the arrival click.
 				$(document).on('click', '.cal-arrival-btn', function(e){ e.preventDefault(); openModal(this); });
-				$('#bm-nights-down').on('click', function(){ if(state.nights > state.min){ state.nights--; render(); } });
-				$('#bm-nights-up').on('click',   function(){ if(state.nights < state.max){ state.nights++; render(); } });
+				$('#bm-nights').on('change', function(){ state.nights = parseInt(this.value, 10) || state.min; render(); });
 				$('#bm-close, #bm-cancel').on('click', closeModal);
 				$modal.on('click', function(e){ if(e.target === this){ closeModal(); } });
 				$(document).on('keyup', function(e){ if(e.key === 'Escape' && !$modal.prop('hidden')){ closeModal(); } });
@@ -235,12 +238,8 @@
 				</div>
 			</div>
 			<div class="bm-nights-row">
-				<label>Number of nights</label>
-				<div class="bm-nights-control">
-					<button type="button" id="bm-nights-down" aria-label="Fewer nights">&minus;</button>
-					<span id="bm-nights-value">0</span>
-					<button type="button" id="bm-nights-up" aria-label="More nights">+</button>
-				</div>
+				<label for="bm-nights">Number of nights</label>
+				<select class="bm-nights-select" id="bm-nights"></select>
 			</div>
 			<div class="bm-price-wrap">
 				<p class="bm-loading" id="bm-loading" hidden>Calculating price&hellip;</p>
