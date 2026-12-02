@@ -165,7 +165,8 @@
 						unit: state.unit, arrival: state.date, nights: state.nights
 					}).done(function(data){
 						$('#bm-loading').prop('hidden', true);
-						$('#bm-price-result').html(data);
+						// Relabel the deposit line for the modal only (shared /get-price endpoint)
+						$('#bm-price-result').html(String(data).replace('Deposit Due Today', 'Amount Due Today'));
 					}).fail(function(){
 						$('#bm-loading').prop('hidden', true);
 						$('#bm-error').prop('hidden', false);

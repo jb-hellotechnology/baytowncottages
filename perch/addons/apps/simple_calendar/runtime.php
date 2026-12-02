@@ -733,7 +733,7 @@ function getPrice($nights,$unit,$arrival,$pet,$pay,$output,$adults,$children){
 		  	$HTML .= "    <em>including your group size discount of ".$unitData['discountPercentage']."%</em>";    
 		  }
 		  $HTML .= "</p>";
-	      $HTML .= "<h3>Deposit Due Today</h3>";
+	      $HTML .= "<h3>Amount Due Today</h3>";
 	      $HTML .= "<p>&pound;$deposit</p>";
 	     
 	      $HTML .= "<input type=\"hidden\" name=\"cost\" value=\"$totalPrice\" />";
