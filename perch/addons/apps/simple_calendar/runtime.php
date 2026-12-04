@@ -253,38 +253,38 @@
 							&& $CurrentUser->userMasterAdmin();
 							
 				 
-					if ($isArrival == 1 AND ($curDate2 <> '12-24' AND $curDate2 <> '12-25' AND $curDate2 <> '12-26' AND $curDate2 <> '12-31' AND $curDate2 <> '01-01') AND $curDate > $gapDate) {
-						$date_class = " class='ar'";
-						$minNights  = $SimpleCalendar->getMinNights($unit, $curDate);
-						$maxNights  = $SimpleCalendar->getMaxNights($unit, $curDate);
-						echo "$tabs\t\t
-						<td{$date_class} data-min=\"$minNights\" data-max=\"$maxNights\">
-							<button class='cal-arrival-btn'
-									data-date='$curDate'
-									data-unit='$unit'
-									data-slug='{$unitData['slug']}'
-									type='button'>
-								" . ($i - $startday + 1) . "
-							</button>
-						</td>";
-					} else {
-						echo "$tabs\t\t<td{$date_class}>" . ($i - $startday + 1) . "</td>";
-					}
-			
-			
-					// if($isArrival==1 AND ($curDate2<>'12-24' AND $curDate2<>'12-25' AND $curDate2<>'12-26' AND $curDate2<>'12-31' AND $curDate2<>'01-01')){
-					// $date_class = " class='ar'";
-					// echo "$tabs\t\t
-					// <td{$date_class}>
-					// 	<form method=\"post\" action=\"/booking\">
-					// 	<input type=\"hidden\" name=\"arrivalDate\" value=\"$curDate\" />
-					// 	<input type=\"hidden\" name=\"unit\" value=\"$unit\" />
-					// 	<input type=\"submit\" value=\"". ($i - $startday + 1) . "\" />
-					// 	</form>
-					// </td>";
-					// }else{
-					// echo "$tabs\t\t<td{$date_class}>". ($i - $startday + 1) . "</td>";
+					// if ($isArrival == 1 AND ($curDate2 <> '12-24' AND $curDate2 <> '12-25' AND $curDate2 <> '12-26' AND $curDate2 <> '12-31' AND $curDate2 <> '01-01') AND $curDate > $gapDate) {
+					// 	$date_class = " class='ar'";
+					// 	$minNights  = $SimpleCalendar->getMinNights($unit, $curDate);
+					// 	$maxNights  = $SimpleCalendar->getMaxNights($unit, $curDate);
+					// 	echo "$tabs\t\t
+					// 	<td{$date_class} data-min=\"$minNights\" data-max=\"$maxNights\">
+					// 		<button class='cal-arrival-btn'
+					// 				data-date='$curDate'
+					// 				data-unit='$unit'
+					// 				data-slug='{$unitData['slug']}'
+					// 				type='button'>
+					// 			" . ($i - $startday + 1) . "
+					// 		</button>
+					// 	</td>";
+					// } else {
+					// 	echo "$tabs\t\t<td{$date_class}>" . ($i - $startday + 1) . "</td>";
 					// }
+			
+			
+					if($isArrival==1 AND ($curDate2<>'12-24' AND $curDate2<>'12-25' AND $curDate2<>'12-26' AND $curDate2<>'12-31' AND $curDate2<>'01-01')){
+					$date_class = " class='ar'";
+					echo "$tabs\t\t
+					<td{$date_class}>
+						<form method=\"post\" action=\"/booking\">
+						<input type=\"hidden\" name=\"arrivalDate\" value=\"$curDate\" />
+						<input type=\"hidden\" name=\"unit\" value=\"$unit\" />
+						<input type=\"submit\" value=\"". ($i - $startday + 1) . "\" />
+						</form>
+					</td>";
+					}else{
+					echo "$tabs\t\t<td{$date_class}>". ($i - $startday + 1) . "</td>";
+					}
 				
 
             }
@@ -1379,9 +1379,9 @@ function send_confirmation($reference){
 	
 	$balance = $booking['cost'] - $booking['paid'];
 	if($balance == 0){
-		$emailData = $SimpleCalendar->getEmail(6);
+		$emailData = $SimpleCalendar->getEmail(1);
 	}else{
-		$emailData = $SimpleCalendar->getEmail(5);
+		$emailData = $SimpleCalendar->getEmail(1);
 	}
 	
 	// Create DateTime object from the input date
