@@ -71,8 +71,6 @@
 	    $customerData = $SimpleCalendar->customer($booking['customerID']);
 	    $unitData = $SimpleCalendar->unit($booking['unitID'],'');
 	    $memberDetails = json_decode($customerData['memberProperties'],true);
-		
-		print_r($unitData);
 
 	    if (!empty($unitData['unitFile'])) {
 	        echo $HTML->success_message('File <strong>'.PerchUtil::html(basename($unitData['unitFile'])).'</strong> will be attached to this email when sent.');
