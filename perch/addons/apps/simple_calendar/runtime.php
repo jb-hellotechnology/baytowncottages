@@ -1438,10 +1438,24 @@ function send_confirmation($reference){
 	  'X-Mailer: PHP/' . phpversion(); $header .= "\r\n";
 	  $headers .= 'MIME-Version: 1.0' . "\r\n";
 	  $headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-	  $headers .= 'Cc: info@baytownholidaycottages.co.uk' . "\r\n";
-	
+
+	  // Bcc the office, plus the owner and/or cleaner when their unit flag is set to Yes
+	  $bccList = array('info@baytownholidaycottages.co.uk');
+
+	  $ownerFlag = strtolower(trim((string)($unitData['sendOwnerEmail'] ?? '')));
+	  if (($ownerFlag === '1' || $ownerFlag === 'yes') && filter_var($unitData['ownerEmail'], FILTER_VALIDATE_EMAIL)) {
+	      $bccList[] = $unitData['ownerEmail'];
+	  }
+
+	  $cleanerFlag = strtolower(trim((string)($unitData['sendCleanerEmail'] ?? '')));
+	  if (($cleanerFlag === '1' || $cleanerFlag === 'yes') && filter_var($unitData['cleanerEmail'], FILTER_VALIDATE_EMAIL)) {
+	      $bccList[] = $unitData['cleanerEmail'];
+	  }
+
+	  $headers .= 'Bcc: ' . implode(', ', $bccList) . "\r\n";
+
 	  mail($to, $subject, $message, $headers);
-		
+
 }
 
 function send_balance_confirmation($reference){
