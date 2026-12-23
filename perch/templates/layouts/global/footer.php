@@ -290,17 +290,25 @@
 		var dot      = document.getElementById('btcw-dot');
 		var loaded   = false;
 
+		var BTCW_OPEN_KEY = 'btcw_open';
+		var BTCW_OPEN_TTL = 7 * 24 * 60 * 60 * 1000; // remember the open/closed state for 7 days
+		function saveOpen(isOpen){
+			try { localStorage.setItem(BTCW_OPEN_KEY, JSON.stringify({ open: isOpen, ts: Date.now() })); } catch(e){}
+		}
+
 		function openChat(){
 			if(!loaded){ iframe.src = iframe.getAttribute('data-src'); loaded = true; } // lazy-load the chatbot on first open
 			wrap.classList.add('btcw-is-open');
 			panel.classList.add('btcw-open');
 			trigger.setAttribute('aria-label','Close chat');
 			if(dot){ dot.classList.remove('btcw-dot-show'); }
+			saveOpen(true);
 		}
 		function closeChat(){
 			wrap.classList.remove('btcw-is-open');
 			panel.classList.remove('btcw-open');
 			trigger.setAttribute('aria-label','Chat with us');
+			saveOpen(false);
 		}
 		trigger.addEventListener('click', function(){
 			if(wrap.classList.contains('btcw-is-open')){ closeChat(); } else { openChat(); }
@@ -309,6 +317,13 @@
 		document.addEventListener('keyup', function(e){
 			if(e.key === 'Escape' && wrap.classList.contains('btcw-is-open')){ closeChat(); }
 		});
+
+		// Reopen automatically if the visitor had the chat open (within the last 7 days)
+		(function restoreOpen(){
+			var data;
+			try { data = JSON.parse(localStorage.getItem(BTCW_OPEN_KEY) || 'null'); } catch(e){ return; }
+			if(data && data.open && data.ts && (Date.now() - data.ts) < BTCW_OPEN_TTL){ openChat(); }
+		})();
 
 		// Gentle nudge: reveal the notification dot a few seconds after load
 		if(dot){ setTimeout(function(){ if(!wrap.classList.contains('btcw-is-open')){ dot.classList.add('btcw-dot-show'); } }, 4000); }
