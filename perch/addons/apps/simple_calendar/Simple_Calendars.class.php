@@ -78,6 +78,7 @@ class Simple_Calendars extends PerchAPI_Factory
 		
 		$unit['keyCode'] = $data['keyCode'];
 		$unit['carParking'] = $data['carParking'];
+		$unit['unitFile'] = $data['unitFile'] ?? '';
 
 	    $insert = $this->db->update('simple_calendar_accommodation_units', $unit, 'unitID', $data['unitID']);
 	    

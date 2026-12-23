@@ -170,7 +170,10 @@
 	echo $HTML->heading3('Email Details');
 	echo $Form->text_field("keyCode","Key Code",$unit['keyCode']);
 	echo $Form->textarea_field("carParking","Cottage Specifics",$unit['carParking']);
-	
+
+	echo $HTML->heading3('Welcome Pack (PDF)');
+	echo $Form->file_field("welcomePack","Upload a File",($unit['welcomePack'] ?? ''));
+
 	echo $Form->submit_field('btnSubmit', 'Update Unit', $API->app_path());
 		
 		echo $Form->hidden('unitID', $_GET['id']);
