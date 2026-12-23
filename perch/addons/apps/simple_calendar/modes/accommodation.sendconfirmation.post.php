@@ -95,7 +95,7 @@
 
 		// Create DateTime object from the input date
 		$date = new DateTime($arrivalDates[0]);
-		$date->modify('-6 weeks');
+		$date->modify('-2 months');
 		$balanceDue = $date->format('l jS \of F Y');
 		
 		$result = [

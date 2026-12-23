@@ -77,13 +77,13 @@
 	    $arrivalDates = explode("-",$arrivalDates[0]);
 	    $arrival = "$arrivalDates[2]/$arrivalDates[1]/$arrivalDates[0]";
       
-      $arrivalFull = date("l jS \of F Y", mktime(0, 0, 0, $arrivalDates[1], $arrivalDates[2], $arrivalDates[0]));
+      	$arrivalFull = date("l jS \of F Y", mktime(0, 0, 0, $arrivalDates[1], $arrivalDates[2], $arrivalDates[0]));
 	    
 	    $departureDates = explode(" ",$booking['endTime']);
 	    $departureDates = explode("-",$departureDates[0]);
 	    $departure = "$departureDates[2]/$departureDates[1]/$departureDates[0]";
       
-      $departureFull = date("l jS \of F Y", mktime(0, 0, 0, $departureDates[1], $departureDates[2], $departureDates[0]));
+      	$departureFull = date("l jS \of F Y", mktime(0, 0, 0, $departureDates[1], $departureDates[2], $departureDates[0]));
 	    
 	    $arrivalDates = explode(" ",$booking['startTime']);
 	    $departureDates = explode(" ",$booking['endTime']);
