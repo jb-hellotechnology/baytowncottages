@@ -226,7 +226,7 @@
           $nights = $diff/86400;
 
           if($nights>60){
-            echo "<label><input type=\"checkbox\" name=\"payinfull\" id=\"payinfull\" /> I want to pay in full today</label>";
+            echo "<label><input type=\"checkbox\" name=\"payinfull\" id=\"payinfull\" onchange=\"javascript:getPrice();\" /> I want to pay in full today</label>";
           }
           
           echo "<p>Please call us if you have any specific requirements you need to discuss before making your booking.</p>";
