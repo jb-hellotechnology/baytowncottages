@@ -91,7 +91,7 @@
 	    $diff = strtotime($departureDates[0]) - strtotime($arrivalDates[0]);
 		$nights = $diff/86400;
 		
-		$balance = $booking['cost'] - $booking['paid'];
+		$balance = number_format((float)$booking['cost'] - $booking['paid'], 2, '.', '');
 
 		// Create DateTime object from the input date
 		$date = new DateTime($arrivalDates[0]);
