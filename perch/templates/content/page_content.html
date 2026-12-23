@@ -134,5 +134,15 @@
 		</script>
 	</div>
 	</perch:block>
+	
+	<perch:block type="reviews" label="Reviews">
+		<perch:content type="select" id="style" options="Slider,Grid" suppress="true" />
+		<perch:if id="style" match="eq" value="Slider">
+			<script defer async src='https://cdn.trustindex.io/loader.js?bd41e3f8711d26222a06dd08f60'></script>
+		</perch:if>
+		<perch:if id="style" match="eq" value="Grid">
+			<script defer async src='https://cdn.trustindex.io/loader.js?cd9feaa877df26290656544379e'></script>
+		</perch:if>
+	</perch:block>
 
 </perch:blocks>

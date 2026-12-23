@@ -31,6 +31,12 @@
 	
 	$Smartbar->add_item([
 		'active' => false,
+		'title' => 'Deposit Confirmation',
+		'link'  => '/addons/apps/simple_calendar/accommodation/booking/balance_confirmation/?id='.$_GET['id'],
+	]);
+	
+	$Smartbar->add_item([
+		'active' => false,
 		'title' => 'Full Payment Confirmation',
 		'link'  => '/addons/apps/simple_calendar/accommodation/booking/full_confirmation/?id='.$_GET['id'],
 	]);

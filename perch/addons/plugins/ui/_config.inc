@@ -11,11 +11,24 @@
 <script src='/perch/addons/apps/simple_calendar/assets/fullcalendar-scheduler/scheduler.js'></script>
 
 <script>
-$R("#content", { 
+$R("#content,#carParking", {
   focus: true,
   plugins: ['fontcolor'],
-	  fontcolors: [
-		  '#000', '#880000'
-	  ] 
+  fontcolors: [
+	'#000', '#880000'
+  ],
+  formattingAdd: {
+	"red-bold": {
+	  title: 'Bold Red Text',
+	  api: 'module.inline.format',
+	  args: {
+		tag: 'span',
+		style: {
+		  'color': '#ff0000',
+		  'font-weight': 'bold'
+		}
+	  }
+	}
+  }
 });
 </script>
