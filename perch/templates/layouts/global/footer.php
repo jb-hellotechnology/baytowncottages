@@ -256,5 +256,63 @@
 			</div>
 		</div>
 	</div>
+	<!-- Cottage chat widget — styled by the .btcw- rules in assets/css/style.css -->
+	<div class="btcw-wrap" id="btcw">
+		<div class="btcw-panel" id="btcw-panel">
+			<div class="btcw-bar">
+				<div class="btcw-bar-icon">&#128172;</div>
+				<div class="btcw-bar-text">
+					<strong>Baytown Cottages</strong>
+					<span>Ask about availability &amp; our cottages</span>
+				</div>
+				<button type="button" class="btcw-close" id="btcw-close" aria-label="Close chat">&times;</button>
+			</div>
+			<iframe class="btcw-iframe" id="btcw-iframe" title="Baytown Cottages chat" data-src="/cottage-chatbot/public/index.html"></iframe>
+		</div>
+		<button type="button" class="btcw-trigger" id="btcw-trigger" aria-label="Chat with us">
+			<span class="btcw-dot" id="btcw-dot"></span>
+			<svg class="btcw-icon-open" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+				<path fill="#fff" d="M12 3C6.86 3 3 6.58 3 11c0 2.37 1.16 4.47 3 5.94V21l3.5-1.93c.8.22 1.64.34 2.5.34 5.14 0 9-3.58 9-8s-3.86-8-9-8Zm-4 9a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm4 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm4 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"/>
+			</svg>
+			<svg class="btcw-icon-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+			</svg>
+		</button>
+	</div>
+	<script>
+	(function(){
+		var wrap     = document.getElementById('btcw');
+		if(!wrap) return;
+		var trigger  = document.getElementById('btcw-trigger');
+		var panel    = document.getElementById('btcw-panel');
+		var closeBtn = document.getElementById('btcw-close');
+		var iframe   = document.getElementById('btcw-iframe');
+		var dot      = document.getElementById('btcw-dot');
+		var loaded   = false;
+
+		function openChat(){
+			if(!loaded){ iframe.src = iframe.getAttribute('data-src'); loaded = true; } // lazy-load the chatbot on first open
+			wrap.classList.add('btcw-is-open');
+			panel.classList.add('btcw-open');
+			trigger.setAttribute('aria-label','Close chat');
+			if(dot){ dot.classList.remove('btcw-dot-show'); }
+		}
+		function closeChat(){
+			wrap.classList.remove('btcw-is-open');
+			panel.classList.remove('btcw-open');
+			trigger.setAttribute('aria-label','Chat with us');
+		}
+		trigger.addEventListener('click', function(){
+			if(wrap.classList.contains('btcw-is-open')){ closeChat(); } else { openChat(); }
+		});
+		closeBtn.addEventListener('click', closeChat);
+		document.addEventListener('keyup', function(e){
+			if(e.key === 'Escape' && wrap.classList.contains('btcw-is-open')){ closeChat(); }
+		});
+
+		// Gentle nudge: reveal the notification dot a few seconds after load
+		if(dot){ setTimeout(function(){ if(!wrap.classList.contains('btcw-is-open')){ dot.classList.add('btcw-dot-show'); } }, 4000); }
+	})();
+	</script>
 </body>
 </html>
