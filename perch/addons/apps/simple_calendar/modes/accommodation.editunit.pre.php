@@ -27,7 +27,7 @@
 			$filename = trim($safeBase, '-').'-'.time().($ext ? '.'.$ext : '');
 
 			if (move_uploaded_file($_FILES['unitFile']['tmp_name'], $destDir.DIRECTORY_SEPARATOR.$filename)) {
-				$data['unitFile'] = PERCH_RESPATH.'/'.$filename;
+				$data['unitFile'] = PERCH_RESPATH.'/unit_files/'.$filename;
 			} else {
 				$data['unitFile'] = $unit['unitFile'] ?? '';
 			}
