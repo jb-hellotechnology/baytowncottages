@@ -253,38 +253,38 @@
 							&& $CurrentUser->userMasterAdmin();
 							
 				 
-					// if ($isArrival == 1 AND ($curDate2 <> '12-24' AND $curDate2 <> '12-25' AND $curDate2 <> '12-26' AND $curDate2 <> '12-31' AND $curDate2 <> '01-01') AND $curDate > $gapDate) {
-					// 	$date_class = " class='ar'";
-					// 	$minNights  = $SimpleCalendar->getMinNights($unit, $curDate);
-					// 	$maxNights  = $SimpleCalendar->getMaxNights($unit, $curDate);
-					// 	echo "$tabs\t\t
-					// 	<td{$date_class} data-min=\"$minNights\" data-max=\"$maxNights\">
-					// 		<button class='cal-arrival-btn'
-					// 				data-date='$curDate'
-					// 				data-unit='$unit'
-					// 				data-slug='{$unitData['slug']}'
-					// 				type='button'>
-					// 			" . ($i - $startday + 1) . "
-					// 		</button>
-					// 	</td>";
-					// } else {
-					// 	echo "$tabs\t\t<td{$date_class}>" . ($i - $startday + 1) . "</td>";
-					// }
-			
-			
-					if($isArrival==1 AND ($curDate2<>'12-24' AND $curDate2<>'12-25' AND $curDate2<>'12-26' AND $curDate2<>'12-31' AND $curDate2<>'01-01')){
-					$date_class = " class='ar'";
-					echo "$tabs\t\t
-					<td{$date_class}>
-						<form method=\"post\" action=\"/booking\">
-						<input type=\"hidden\" name=\"arrivalDate\" value=\"$curDate\" />
-						<input type=\"hidden\" name=\"unit\" value=\"$unit\" />
-						<input type=\"submit\" value=\"". ($i - $startday + 1) . "\" />
-						</form>
-					</td>";
-					}else{
-					echo "$tabs\t\t<td{$date_class}>". ($i - $startday + 1) . "</td>";
+					if ($isArrival == 1 AND ($curDate2 <> '12-24' AND $curDate2 <> '12-25' AND $curDate2 <> '12-26' AND $curDate2 <> '12-31' AND $curDate2 <> '01-01') AND $curDate > $gapDate) {
+						$date_class = " class='ar'";
+						$minNights  = $SimpleCalendar->getMinNights($unit, $curDate);
+						$maxNights  = $SimpleCalendar->getMaxNights($unit, $curDate);
+						echo "$tabs\t\t
+						<td{$date_class} data-min=\"$minNights\" data-max=\"$maxNights\">
+							<button class='cal-arrival-btn'
+									data-date='$curDate'
+									data-unit='$unit'
+									data-slug='{$unitData['slug']}'
+									type='button'>
+								" . ($i - $startday + 1) . "
+							</button>
+						</td>";
+					} else {
+						echo "$tabs\t\t<td{$date_class}>" . ($i - $startday + 1) . "</td>";
 					}
+			
+			
+					// if($isArrival==1 AND ($curDate2<>'12-24' AND $curDate2<>'12-25' AND $curDate2<>'12-26' AND $curDate2<>'12-31' AND $curDate2<>'01-01')){
+					// $date_class = " class='ar'";
+					// echo "$tabs\t\t
+					// <td{$date_class}>
+					// 	<form method=\"post\" action=\"/booking\">
+					// 	<input type=\"hidden\" name=\"arrivalDate\" value=\"$curDate\" />
+					// 	<input type=\"hidden\" name=\"unit\" value=\"$unit\" />
+					// 	<input type=\"submit\" value=\"". ($i - $startday + 1) . "\" />
+					// 	</form>
+					// </td>";
+					// }else{
+					// echo "$tabs\t\t<td{$date_class}>". ($i - $startday + 1) . "</td>";
+					// }
 				
 
             }
@@ -1346,8 +1346,14 @@ function record_balance_payment($reference, $payment){
 	$SimpleCalendar->recordBalancePayment($reference, $payment);
 }
 
+/*
+ * simple_calendar_send_mail() is defined in Simple_Calendars.class.php (which this
+ * runtime includes), so the Perch control-panel booking screens and this runtime
+ * share one mailer that attaches the unit file when one is assigned.
+ */
+
 function send_confirmation($reference){
-	
+
 	$API = new Simple_Calendars($API);
 	$SimpleCalendar = new Simple_Calendars($API);
 
@@ -1386,7 +1392,7 @@ function send_confirmation($reference){
 	
 	// Create DateTime object from the input date
 	$date = new DateTime($arrivalDates[0]);
-	$date->modify('-6 weeks');
+	$date->modify('-2 months');
 	$balanceDue = $date->format('l jS \of F Y');
 	
 	$result = [
@@ -1434,11 +1440,6 @@ function send_confirmation($reference){
 	  $to = $customerData['memberEmail'];
 	  //$message = nl2br($message);
 	
-	  $headers = 'From: ' . $defaultEmail . "\r\n" .
-	  'X-Mailer: PHP/' . phpversion(); $header .= "\r\n";
-	  $headers .= 'MIME-Version: 1.0' . "\r\n";
-	  $headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-
 	  // Bcc the office, plus the owner and/or cleaner when their unit flag is set to Yes
 	  $bccList = array('info@baytownholidaycottages.co.uk');
 
@@ -1452,9 +1453,10 @@ function send_confirmation($reference){
 	      $bccList[] = $unitData['cleanerEmail'];
 	  }
 
-	  $headers .= 'Bcc: ' . implode(', ', $bccList) . "\r\n";
+	  $extraHeaders = 'Bcc: ' . implode(', ', $bccList) . "\r\n";
 
-	  mail($to, $subject, $message, $headers);
+	  // Attach the unit file (if one is assigned) and send
+	  simple_calendar_send_mail($to, $subject, $message, $extraHeaders, ($unitData['unitFile'] ?? ''));
 
 }
 
@@ -1495,7 +1497,7 @@ function send_balance_confirmation($reference){
 	
 	// Create DateTime object from the input date
 	$date = new DateTime($arrivalDates[0]);
-	$date->modify('-6 weeks');
+	$date->modify('-2 months');
 	$balanceDue = $date->format('l jS \of F Y');
 	
 	$result = [
@@ -1543,13 +1545,10 @@ function send_balance_confirmation($reference){
 	  $to = $customerData['memberEmail'];
 	  //$message = nl2br($message);
 	
-	  $headers = 'From: ' . $defaultEmail . "\r\n" .
-	  'X-Mailer: PHP/' . phpversion(); $header .= "\r\n";
-	  $headers .= 'MIME-Version: 1.0' . "\r\n";
-	  $headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-	  $headers .= 'Cc: info@baytownholidaycottages.co.uk' . "\r\n";
-	
-	  mail($to, $subject, $message, $headers);
+	  $extraHeaders = 'Bcc: info@baytownholidaycottages.co.uk' . "\r\n";
+
+	  // Attach the unit file (if one is assigned) and send
+	  simple_calendar_send_mail($to, $subject, $message, $extraHeaders, ($unitData['unitFile'] ?? ''));
 		
 }
 

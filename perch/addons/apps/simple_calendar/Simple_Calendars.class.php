@@ -999,3 +999,65 @@ class Simple_Calendars extends PerchAPI_Factory
 	}
     
 }
+
+/*
+ * Shared mailer for the Simple Calendar app. Sends an HTML email and, when the
+ * unit has a file assigned, attaches it (mapping the stored /perch/resources/...
+ * web path to disk). Falls back to a plain HTML email when there is no valid
+ * attachment. Defined here because the class file is loaded in both the Perch
+ * control panel (booking confirmation screens) and the front-end runtime, so
+ * both share a single implementation.
+ */
+if (!function_exists('simple_calendar_send_mail')) {
+	function simple_calendar_send_mail($to, $subject, $htmlMessage, $extraHeaders = '', $attachmentWebPath = '', $from = 'info@baytownholidaycottages.co.uk'){
+
+		$headers  = 'From: ' . $from . "\r\n";
+		$headers .= 'X-Mailer: PHP/' . phpversion() . "\r\n";
+		$headers .= 'MIME-Version: 1.0' . "\r\n";
+
+		// Map the stored web path (/perch/resources/...) to a filesystem path
+		$attachmentPath = '';
+		if (!empty($attachmentWebPath)) {
+			$attachmentPath = str_replace(PERCH_RESPATH, PERCH_RESFILEPATH, $attachmentWebPath);
+		}
+
+		if ($attachmentPath !== '' && is_file($attachmentPath)) {
+
+			$boundary = 'bnd_' . md5(uniqid((string)mt_rand(), true));
+			$filename = basename($attachmentPath);
+
+			// Detect the file's MIME type (fallback to a generic binary type)
+			$mime = 'application/octet-stream';
+			if (function_exists('finfo_open')) {
+				$finfo = finfo_open(FILEINFO_MIME_TYPE);
+				$detected = finfo_file($finfo, $attachmentPath);
+				finfo_close($finfo);
+				if ($detected) $mime = $detected;
+			}
+
+			$encoded = chunk_split(base64_encode(file_get_contents($attachmentPath)));
+
+			$headers .= $extraHeaders;
+			$headers .= 'Content-Type: multipart/mixed; boundary="' . $boundary . '"' . "\r\n";
+
+			$body  = '--' . $boundary . "\r\n";
+			$body .= 'Content-Type: text/html; charset=iso-8859-1' . "\r\n";
+			$body .= 'Content-Transfer-Encoding: 8bit' . "\r\n\r\n";
+			$body .= $htmlMessage . "\r\n\r\n";
+			$body .= '--' . $boundary . "\r\n";
+			$body .= 'Content-Type: ' . $mime . '; name="' . $filename . '"' . "\r\n";
+			$body .= 'Content-Transfer-Encoding: base64' . "\r\n";
+			$body .= 'Content-Disposition: attachment; filename="' . $filename . '"' . "\r\n\r\n";
+			$body .= $encoded . "\r\n";
+			$body .= '--' . $boundary . '--';
+
+			return mail($to, $subject, $body, $headers);
+		}
+
+		// No attachment — plain HTML email (previous behaviour)
+		$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
+		$headers .= $extraHeaders;
+
+		return mail($to, $subject, $htmlMessage, $headers);
+	}
+}

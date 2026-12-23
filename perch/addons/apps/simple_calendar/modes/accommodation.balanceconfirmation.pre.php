@@ -24,13 +24,12 @@
       $subject = $data['subject'];
       $message = $data['content'];
 
-      $headers = 'From: ' . $defaultEmail . "\r\n" .
-      'X-Mailer: PHP/' . phpversion(); $header .= "\r\n";
-      $headers .= 'MIME-Version: 1.0' . "\r\n";
-      $headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-      $headers .= 'Cc: info@baytownholidaycottages.co.uk' . "\r\n";
+      $unitData = $SimpleCalendar->unit($booking['unitID'], '');
 
-      mail($to, $subject, $message, $headers);
+      $extraHeaders = 'Cc: info@baytownholidaycottages.co.uk' . "\r\n";
+
+      // Attach the unit file (if one is assigned) and send
+      simple_calendar_send_mail($to, $subject, $message, $extraHeaders, ($unitData['unitFile'] ?? ''), $defaultEmail);
 
       $message = $HTML->success_message('Confirmation sent');
     	    
