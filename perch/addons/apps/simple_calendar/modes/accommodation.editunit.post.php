@@ -172,7 +172,7 @@
 	echo $Form->textarea_field("carParking","Cottage Specifics",$unit['carParking']);
 
 	echo $HTML->heading3('Welcome Pack (PDF)');
-	echo $Form->file_field("welcomePack","Upload a File",($unit['welcomePack'] ?? ''));
+	echo $Form->file_field("unitFile","Upload a File",($unit['unitFile'] ?? ''));
 
 	echo $Form->submit_field('btnSubmit', 'Update Unit', $API->app_path());
 		
