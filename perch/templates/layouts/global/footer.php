@@ -183,6 +183,48 @@
 					fetchPrice();
 				}
 
+				// Fetch the valid "length of stay" options, applying the same min-stay /
+				// changeover rules as the "Your Stay" block on the /booking page.
+				function populateNights(){
+					var $sel  = $('#bm-nights');
+					var $book = $('#bm-book');
+					$sel.prop('disabled', true).html('<option>Loading&hellip;</option>');
+					$book.prop('disabled', true);
+					$('#bm-error').prop('hidden', true);
+					$('#bm-price-result').empty();
+					$('#bm-loading').prop('hidden', false);
+
+					$.post('/perch/templates/pages/booking_get_nights.php?r=' + Math.random(), {
+						unit: state.unit, arrival: state.date
+					}).done(function(data){
+						var opts = (data && data.options) ? data.options : [];
+						$('#bm-loading').prop('hidden', true);
+						if(!opts.length){
+							$sel.html('<option>Not available online</option>').prop('disabled', true);
+							$book.prop('disabled', true);
+							$('#bm-price-result').html('<p class="bm-free-text">These dates aren\u2019t available to book online &mdash; please call us on 07703&nbsp;457229.</p>');
+							return;
+						}
+						var html = '';
+						opts.forEach(function(o){ html += '<option value="' + o.nights + '">' + o.label + '</option>'; });
+						$sel.html(html).prop('disabled', false);
+						$book.prop('disabled', false);
+						state.nights = parseInt(opts[0].nights, 10) || state.min;
+						render();
+					}).fail(function(){
+						// Endpoint unreachable — fall back to the plain min..max range
+						$('#bm-loading').prop('hidden', true);
+						var html = '';
+						for(var n = state.min; n <= state.max; n++){
+							html += '<option value="' + n + '">' + n + ' Night' + (n > 1 ? 's' : '') + '</option>';
+						}
+						$sel.html(html).prop('disabled', false);
+						$book.prop('disabled', false);
+						state.nights = state.min;
+						render();
+					});
+				}
+
 				function openModal(btn){
 					var $td = $(btn).closest('td');
 					state.date = String($(btn).data('date'));
@@ -190,14 +232,12 @@
 					state.min  = parseInt($td.attr('data-min'), 10) || 1;
 					state.max  = parseInt($td.attr('data-max'), 10) || state.min;
 					if(state.max < state.min){ state.max = state.min; }
-					state.nights = state.min; // default to the minimum stay
-					// Build the nights options (min..max)
-					var opts = '';
-					for(var n = state.min; n <= state.max; n++){
-						opts += '<option value="' + n + '">' + n + ' night' + (n > 1 ? 's' : '') + '</option>';
-					}
-					$('#bm-nights').html(opts);
-					render();
+					state.nights = state.min;
+					$('#bm-arrival').text(fmt(state.date));
+					$('#bm-departure').text('\u2014');
+					$('#bm-f-date').val(state.date);
+					$('#bm-f-unit').val(state.unit);
+					populateNights();
 					$modal.prop('hidden', false);
 					$('body').addClass('bm-open');
 				}
